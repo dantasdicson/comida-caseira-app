@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levantamento de Requisitos | Delivery Omnichannel</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root { --ink:#1d2822; --green:#264a36; --soft:#edf2eb; --orange:#d7814c; --muted:#667169; --line:#dce2da; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); font:9.2pt/1.48 "Segoe UI", Arial, sans-serif; }
+  h1,h2,h3,p { margin-top:0; }
+  h1 { max-width:155mm; margin-bottom:13pt; font:40pt/.99 Georgia,serif; letter-spacing:-1.6pt; }
+  h1 em { color:#b96b3d; font-weight:400; }
+  h2 { margin:0 0 11pt; color:var(--green); font:23pt/1.1 Georgia,serif; }
+  h3 { margin:14pt 0 6pt; color:var(--green); font-size:11pt; }
+  p { margin-bottom:8pt; }
+  .page { position:relative; min-height:263mm; page-break-after:always; }
+  .page:last-child { page-break-after:auto; }
+  .cover { display:flex; flex-direction:column; justify-content:center; padding:7mm 3mm; }
+  .brand { display:flex; align-items:center; gap:9px; margin-bottom:38mm; color:var(--green); font-weight:700; letter-spacing:.04em; }
+  .brand-mark { display:grid; width:31px; height:31px; place-items:center; border-radius:50%; background:var(--green); color:#fff; font:14pt Georgia,serif; }
+  .eyebrow { margin-bottom:10pt; color:#7a846f; font:8pt "Courier New",monospace; letter-spacing:1.4pt; text-transform:uppercase; }
+  .rule { width:27mm; height:3px; margin:20pt 0; background:var(--orange); }
+  .subtitle { max-width:135mm; color:#505e55; font-size:14pt; line-height:1.55; }
+  .cover-box { max-width:142mm; margin-top:26mm; padding:13pt 15pt; border-left:3px solid var(--orange); background:var(--soft); }
+  .cover-meta { margin-top:25mm; color:var(--muted); font-size:9pt; }
+  .header { display:flex; justify-content:space-between; margin-bottom:16pt; padding-bottom:7pt; border-bottom:1px solid var(--line); color:#7a847b; font:7.5pt "Courier New",monospace; letter-spacing:.6pt; text-transform:uppercase; }
+  .lead { max-width:165mm; color:#58655c; font-size:10pt; }
+  .pill { display:inline-block; padding:3px 7px; border-radius:9px; background:#e8eee5; color:var(--green); font-size:7.5pt; font-weight:700; white-space:nowrap; }
+  .pill.partial { background:#fff0df; color:#965a2d; }
+  .pill.pending { background:#f0eeee; color:#666; }
+  .pill.future { background:#ece9f4; color:#62557a; }
+  .pill.essential { background:#e7efe7; color:#375b3c; }
+  .pill.desirable { background:#eff0e9; color:#686d59; }
+  .pill.status { font-weight:600; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:15pt 0; }
+  .summary-card { min-height:70px; padding:10pt; border:1px solid var(--line); background:#fbfcf9; }
+  .summary-card strong { display:block; margin-bottom:4px; color:var(--green); font:20pt Georgia,serif; }
+  .summary-card span { color:var(--muted); font-size:8pt; }
+  .callout { margin:10pt 0; padding:10pt 12pt; border-left:3px solid var(--orange); background:#faf3e9; }
+  .user-list { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:13pt 0; }
+  .user-card { padding:9pt; border:1px solid var(--line); }
+  .user-card strong { color:var(--green); }
+  table { width:100%; margin:8pt 0 13pt; border-collapse:collapse; font-size:7.45pt; line-height:1.36; }
+  th { padding:7pt 6pt; background:var(--green); color:white; text-align:left; font-size:7pt; letter-spacing:.3pt; }
+  td { padding:6pt; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f8f4; }
+  .id { width:13mm; color:var(--green); font:700 8pt "Courier New",monospace; white-space:nowrap; }
+  .priority { width:19mm; }
+  .state { width:38mm; }
+  .nfr-table { font-size:7.15pt; }
+  .nfr-table .id { width:16mm; }
+  .nfr-table .state { width:42mm; }
+  .section-label { margin:0 0 7pt; color:var(--orange); font:8pt "Courier New",monospace; letter-spacing:1pt; text-transform:uppercase; }
+  .numbered { margin:5pt 0 12pt; padding-left:19pt; }
+  .numbered li { margin-bottom:5pt; padding-left:3pt; }
+  .acceptance { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .accept-card { padding:9pt; border:1px solid var(--line); break-inside:avoid; }
+  .accept-card strong { display:block; margin-bottom:4px; color:var(--green); font:8pt "Courier New",monospace; }
+  .accept-card p { margin:0; color:#4f5c53; font-size:8pt; }
+  .question-list { margin:7pt 0 0; padding:0; list-style:none; counter-reset:q; }
+  .question-list li { position:relative; min-height:26pt; margin:0; padding:7pt 5pt 7pt 27pt; border-bottom:1px solid var(--line); counter-increment:q; }
+  .question-list li::before { position:absolute; left:3pt; top:6pt; color:var(--orange); content:counter(q,decimal-leading-zero); font:8pt "Courier New",monospace; }
+  .footer { position:absolute; right:0; bottom:0; left:0; display:flex; justify-content:space-between; padding-top:6pt; border-top:1px solid var(--line); color:#89928a; font-size:7pt; }
+  .small { color:var(--muted); font-size:8pt; }
+  .status-key { display:flex; flex-wrap:wrap; gap:6px; margin:7pt 0 12pt; }
+  .status-key span { padding:4px 7px; border:1px solid var(--line); background:#fff; font-size:7pt; }
+  @media screen {
+    body { max-width:210mm; margin:18px auto; padding:16mm; background:white; box-shadow:0 2px 22px #0001; }
+    .page { min-height:260mm; }
+  }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="brand"><span class="brand-mark">D</span> DELIVERY OMNICHANNEL</div>
+  <p class="eyebrow">Documento de descoberta · Versão 1.0</p>
+  <h1>Levantamento<br>de <em>requisitos</em></h1>
+  <div class="rule"></div>
+  <p class="subtitle">Visão inicial do protótipo comercial para cardápio digital, gestão de pedidos e demonstração de fluxos omnichannel.</p>
+  <div class="cover-box"><strong>Finalidade deste documento</strong><br>Registrar o que a demonstração deve fazer, o que já existe, os limites conhecidos e as decisões que precisam ser validadas com o cliente.</div>
+  <p class="cover-meta">Protótipo independente · FastAPI + React/Next.js<br>Levantamento baseado no escopo solicitado e no estado atual do código<br>02 de dezembro de 2026</p>
+</section>
+
+<section class="page">
+  <div class="header"><span>Delivery Omnichannel</span><span>01 · Visão do produto</span></div>
+  <p class="section-label">01 / objetivo e contexto</p>
+  <h2>O que estamos construindo</h2>
+  <p class="lead">Uma demonstração comercial de uma solução de delivery que reúne a experiência do cardápio digital para clientes e uma visão centralizada de pedidos e automações para o negócio. O objetivo da versão atual é apresentar fluxos de ponta a ponta — não operar um restaurante nem processar pedidos reais.</p>
+  <div class="summary-grid">
+    <div class="summary-card"><strong>2</strong><span>áreas centrais: cliente e operação</span></div>
+    <div class="summary-card"><strong>3</strong><span>origens previstas: Web, iFood e Instagram</span></div>
+    <div class="summary-card"><strong>0</strong><span>integrações reais externas nesta versão</span></div>
+  </div>
+  <h3>Usuários previstos</h3>
+  <div class="user-list">
+    <div class="user-card"><strong>Cliente</strong><br>Consulta o cardápio, personaliza itens e simula um pedido.</div>
+    <div class="user-card"><strong>Atendente / operador</strong><br>Acompanha pedidos por canal, altera status e consulta respostas sugeridas.</div>
+    <div class="user-card"><strong>Responsável pelo negócio</strong><br>Demonstra e configura conceitualmente o fluxo de atendimento e os canais.</div>
+    <div class="user-card"><strong>Sistema</strong><br>Valida pedidos, calcula valores e apresenta eventos ou mensagens simuladas.</div>
+  </div>
+  <div class="callout"><strong>Limite do escopo atual:</strong> os papéis de atendente e responsável são hipóteses para orientar a interface. Contas, autenticação e permissões não fazem parte do protótipo nesta etapa.</div>
+  <h3>Estado geral</h3>
+  <div class="status-key">
+    <span><b>Implementado</b> — disponível no protótipo</span>
+    <span><b>Parcial</b> — parte técnica ou fluxo existe</span>
+    <span><b>Pendente</b> — previsto em etapa futura</span>
+    <span><b>Futuro</b> — fora da versão atual</span>
+  </div>
+  <p class="small">O projeto é independente de outros sistemas. Backend FastAPI com dados em memória; frontend React, TypeScript, Next.js App Router e Framer Motion.</p>
+  <div class="footer"><span>Levantamento de requisitos · v1.0</span><span>02 dez 2026</span></div>
+</section>
+
+<section class="page">
+  <div class="header"><span>Delivery Omnichannel</span><span>02 · Requisitos funcionais</span></div>
+  <p class="section-label">02 / funcionalidades</p>
+  <h2>Requisitos funcionais</h2>
+  <p class="small">Prioridade reflete a importância para a demonstração comercial. A situação descreve o protótipo no momento do levantamento.</p>
+  <table>
+    <thead><tr><th class="id">ID</th><th>Requisito</th><th class="priority">Prioridade</th><th class="state">Situação atual</th></tr></thead>
+    <tbody>
+      <tr><td class="id">RF-01</td><td>Exibir cardápio por categorias, com nome, descrição, preço e disponibilidade.</td><td><span class="pill essential">Essencial</span></td><td>Implementado com dados demonstrativos.</td></tr>
+      <tr><td class="id">RF-02</td><td>Selecionar produto e consultar adicionais e observações.</td><td><span class="pill essential">Essencial</span></td><td>Implementado.</td></tr>
+      <tr><td class="id">RF-03</td><td>Selecionar adicionais, controlar quantidade e escrever observação limitada.</td><td><span class="pill essential">Essencial</span></td><td>Implementado; até 20 unidades e 200 caracteres por observação.</td></tr>
+      <tr><td class="id">RF-04</td><td>Manter sacola com itens, adicionais, quantidades e subtotal.</td><td><span class="pill essential">Essencial</span></td><td>Implementado no frontend.</td></tr>
+      <tr><td class="id">RF-05</td><td>Validar produto/adicionais na API e calcular total usando preços do servidor.</td><td><span class="pill essential">Essencial</span></td><td>Implementado; pedido fica em memória.</td></tr>
+      <tr><td class="id">RF-06</td><td>Demonstrar confirmação e prévia de mensagem após criar pedido.</td><td><span class="pill essential">Essencial</span></td><td>Implementado; não abre WhatsApp nem envia mensagem.</td></tr>
+      <tr><td class="id">RF-07</td><td>Exibir quadro de gestão por Novo, Em Preparo, Saiu para Entrega e Concluído.</td><td><span class="pill essential">Essencial</span></td><td><span class="pill pending status">Pendente · Etapa 3</span></td></tr>
+      <tr><td class="id">RF-08</td><td>Identificar origem do pedido: Cardápio Web, iFood ou Instagram.</td><td><span class="pill essential">Essencial</span></td><td><span class="pill partial status">Parcial</span> API reconhece origens; painel pendente.</td></tr>
+      <tr><td class="id">RF-09</td><td>Permitir ao operador avançar status no quadro de pedidos.</td><td><span class="pill essential">Essencial</span></td><td><span class="pill pending status">Pendente · Etapa 3</span></td></tr>
+      <tr><td class="id">RF-10</td><td>Demonstrar mensagens/respostas automáticas associadas a pedido e status.</td><td><span class="pill essential">Essencial</span></td><td><span class="pill partial status">Parcial</span> API gera texto; painel e fluxo de status pendentes.</td></tr>
+      <tr><td class="id">RF-11</td><td>Demonstrar entrada originada por link ou DM do Instagram.</td><td><span class="pill essential">Essencial</span></td><td><span class="pill pending status">Pendente · Etapa 4</span> Sem conexão real.</td></tr>
+      <tr><td class="id">RF-12</td><td>Simular pedido com origem iFood e distingui-lo no painel.</td><td><span class="pill essential">Essencial</span></td><td><span class="pill pending status">Pendente · Etapa 3</span> Sem conexão real.</td></tr>
+      <tr><td class="id">RF-13</td><td>Apresentar e permitir recuperar erros de carregamento ou envio.</td><td><span class="pill essential">Essencial</span></td><td><span class="pill partial status">Parcial</span> Estados de erro no cardápio e pedido.</td></tr>
+      <tr><td class="id">RF-14</td><td>Navegar por categorias e exibir estado vazio sem produtos.</td><td><span class="pill desirable">Desejável</span></td><td>Implementado.</td></tr>
+      <tr><td class="id">RF-15</td><td>Administrar cadastro/edição de produtos, preço e disponibilidade.</td><td><span class="pill future">Futuro</span></td><td>Fora da versão atual.</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span>Levantamento de requisitos · v1.0</span><span>02 dez 2026</span></div>
+</section>
+
+<section class="page">
+  <div class="header"><span>Delivery Omnichannel</span><span>03 · Requisitos não funcionais</span></div>
+  <p class="section-label">03 / qualidade e restrições</p>
+  <h2>Requisitos não funcionais</h2>
+  <table class="nfr-table">
+    <thead><tr><th class="id">ID</th><th>Requisito</th><th>Critério de aceitação</th><th class="state">Situação</th></tr></thead>
+    <tbody>
+      <tr><td class="id">RNF-01</td><td>Responsividade mobile-first</td><td>Cardápio e sacola utilizáveis em telas estreitas e desktop.</td><td>Implementado; validar em aparelhos reais.</td></tr>
+      <tr><td class="id">RNF-02</td><td>Validação e integridade de valores</td><td>Pydantic rejeita campos extras e texto inválido; total calculado no servidor.</td><td>Implementado nos pedidos atuais.</td></tr>
+      <tr><td class="id">RNF-03</td><td>CORS restrito</td><td>Somente origens locais explicitamente configuradas chamam a API pelo navegador.</td><td>Implementado; alinhar às origens da apresentação.</td></tr>
+      <tr><td class="id">RNF-04</td><td>Privacidade e demonstração segura</td><td>Usar dados fictícios; não coletar endereço, telefone, credenciais, pagamento ou dados reais.</td><td>Atendido no fluxo atual.</td></tr>
+      <tr><td class="id">RNF-05</td><td>Clareza de simulação</td><td>Informar que não há envio real de WhatsApp, pagamento ou integração externa.</td><td>Implementado no fluxo de pedido.</td></tr>
+      <tr><td class="id">RNF-06</td><td>Desempenho de apresentação</td><td>Endpoints mockados sem operações externas; transições breves e discretas.</td><td>Atendido por desenho; medir em apresentação.</td></tr>
+      <tr><td class="id">RNF-07</td><td>Acessibilidade básica</td><td>Rótulos, foco visível, estados anunciados e respeito a movimento reduzido.</td><td>Parcial; validar teclado e leitor de tela.</td></tr>
+      <tr><td class="id">RNF-08</td><td>Facilidade de execução</td><td>README documenta execução local; frontend e backend iniciam separadamente.</td><td>Implementado.</td></tr>
+      <tr><td class="id">RNF-09</td><td>Persistência</td><td>Mock pode ser perdido ao reiniciar; sistema real não pode perder pedidos.</td><td>Memória intencional; persistência futura.</td></tr>
+      <tr><td class="id">RNF-10</td><td>Disponibilidade</td><td>Explicitar que rede, computador e servidores devem estar ativos e acessíveis.</td><td>Depende da máquina e da rede local.</td></tr>
+    </tbody>
+  </table>
+  <h3>Regras de negócio conhecidas</h3>
+  <ol class="numbered">
+    <li>Preço oficial do produto/adicional vem do backend; o navegador não define o total.</li>
+    <li>Só produtos disponíveis e adicionais válidos para o produto podem compor pedido.</li>
+    <li>Pedido do cardápio inicia em <strong>Novo</strong>, com origem <strong>Cardápio Web</strong> (<code>web</code>).</li>
+    <li>As origens <code>ifood</code> e <code>instagram</code> existem no modelo, sem captura ou integração externa.</li>
+    <li>Mudanças de status e mensagens são demonstrativas; nenhuma mensagem é enviada.</li>
+    <li>Produtos, preços, fotos, avaliações, prazos e ofertas são dados de demonstração e devem ser confirmados antes de uso comercial identificado.</li>
+    <li>Não há checkout, cobrança, confirmação de pagamento, logística, frete, endereço, telefone, cancelamento ou reembolso.</li>
+  </ol>
+  <div class="footer"><span>Levantamento de requisitos · v1.0</span><span>02 dez 2026</span></div>
+</section>
+
+<section class="page">
+  <div class="header"><span>Delivery Omnichannel</span><span>04 · Critérios de aceitação</span></div>
+  <p class="section-label">04 / validação da demonstração</p>
+  <h2>Como saber se o fluxo atende</h2>
+  <div class="acceptance">
+    <div class="accept-card"><strong>CA-01 · Consulta</strong><p>Com a API disponível, exibir produtos por categoria, preços e descrições. Se a API falhar, mostrar erro compreensível e permitir nova tentativa.</p></div>
+    <div class="accept-card"><strong>CA-02 · Personalização</strong><p>Permitir adicionais válidos, quantidade e observação dentro do limite; atualizar o valor visível conforme as escolhas.</p></div>
+    <div class="accept-card"><strong>CA-03 · Sacola</strong><p>Adicionar ou atualizar linhas corretamente; quantidade e subtotal refletem produtos e adicionais; remover linha retira seu valor.</p></div>
+    <div class="accept-card"><strong>CA-04 · Pedido demonstrativo</strong><p>Com nome e confirmação, validar o pedido e calcular total a partir do cardápio do servidor; retornar identificador, origem e status inicial.</p></div>
+    <div class="accept-card"><strong>CA-05 · Mensagem</strong><p>Exibir prévia claramente marcada como simulação. Falha na prévia não esconde que o pedido demonstrativo foi registrado.</p></div>
+    <div class="accept-card"><strong>CA-06 · Gestão · pendente</strong><p>Operador distingue status e origem, avança o status e consulta a resposta ou mensagem sugerida.</p></div>
+    <div class="accept-card"><strong>CA-07 · Canais · pendente</strong><p>Apresentar pedidos fictícios iFood e Instagram sem credenciais nem chamadas às plataformas reais.</p></div>
+    <div class="accept-card"><strong>CA-08 · Segurança</strong><p>Origem não permitida, produto inexistente, adicional incompatível, quantidade inválida ou texto inválido não criam pedido.</p></div>
+  </div>
+  <h3>Dependências, premissas e riscos</h3>
+  <ul class="numbered">
+    <li>Pedidos ficam em memória; reiniciar o backend apaga os dados demonstrativos.</li>
+    <li>Para outro aparelho, frontend e API devem estar acessíveis pela rede; a origem do frontend precisa estar em <code>FRONTEND_ORIGINS</code>.</li>
+    <li>Fotos são carregadas de serviço externo e podem falhar sem internet; substituir por material autorizado é decisão pendente.</li>
+    <li>Modelo comercial (SaaS ou projeto personalizado), restaurantes-alvo, dispositivos e volume não foram definidos.</li>
+    <li>Integrações oficiais dependem de APIs disponíveis, contas e aprovações, custos, consentimento, tratamento de dados e políticas das plataformas.</li>
+    <li>O protótipo não é adequado para receber pedidos ou dados pessoais reais.</li>
+  </ul>
+  <div class="callout"><strong>Risco de interpretação:</strong> a aparência comercial não deve ser confundida com operação pronta. A demonstração precisa identificar o que é fictício e o que é simulado.</div>
+  <div class="footer"><span>Levantamento de requisitos · v1.0</span><span>02 dez 2026</span></div>
+</section>
+
+<section class="page">
+  <div class="header"><span>Delivery Omnichannel</span><span>05 · Validação com o cliente</span></div>
+  <p class="section-label">05 / decisões em aberto</p>
+  <h2>Perguntas para descobrir</h2>
+  <p class="lead">Responder estas perguntas antes de transformar a demonstração em uma solução configurada para um negócio específico.</p>
+  <ol class="question-list">
+    <li>Qual é o nome, identidade visual, endereço/região atendida e contato reais do estabelecimento?</li>
+    <li>Quais produtos, categorias, preços, adicionais, fotos e disponibilidades devem aparecer?</li>
+    <li>O pedido terá entrega, retirada ou ambas? Quais informações e regras se aplicam?</li>
+    <li>Quais formas de pagamento, taxas, frete, pedido mínimo, horários e área de entrega existem?</li>
+    <li>Quais status e transições o restaurante usa de fato? Quem pode alterá-los?</li>
+    <li>O painel deve permitir editar itens, cancelar pedidos, adicionar notas internas, imprimir, tocar alerta ou atualizar automaticamente?</li>
+    <li>O que acontece se internet, impressora ou integração externa ficar indisponível?</li>
+    <li>Quais mensagens automáticas, canais e momentos do pedido devem ser demonstrados? Há texto aprovado pela marca?</li>
+    <li>A primeira apresentação apenas simulará iFood/Instagram ou há plano e autorização para integrar APIs oficiais?</li>
+    <li>Existem regras de privacidade, consentimento, retenção de dados ou requisitos institucionais/comerciais?</li>
+  </ol>
+  <h3>Escopo futuro recomendado</h3>
+  <table>
+    <thead><tr><th>Etapa</th><th>Entrega esperada</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1 · Fundação</strong></td><td>Arquitetura e API mockada com validação e testes.</td><td>Concluída</td></tr>
+      <tr><td><strong>2 · Cliente</strong></td><td>Cardápio mobile-first, personalização, sacola e confirmação simulada.</td><td>Implementada; aguarda revisão</td></tr>
+      <tr><td><strong>3 · Operação</strong></td><td>Quadro de pedidos, origens, atualização de status e respostas simuladas.</td><td>Pendente</td></tr>
+      <tr><td><strong>4 · Instagram</strong></td><td>Fluxo visual de captura, DM/link e mensagem de status demonstrativos.</td><td>Pendente</td></tr>
+      <tr><td><strong>5 · Acabamento</strong></td><td>Integração entre telas, revisão de responsividade, acessibilidade e preparação da apresentação.</td><td>Pendente</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>Regra de avanço:</strong> revisar, testar e aprovar cada etapa antes de começar a seguinte. Integrações, pagamento e operação real exigem descoberta e planejamento próprios.</div>
+  <p class="small">Documento de levantamento inicial. Os requisitos e prioridades devem ser revistos após a validação com o cliente e a demonstração do protótipo.</p>
+  <div class="footer"><span>Levantamento de requisitos · v1.0</span><span>Fim do documento</span></div>
+</section>
+</body>
+</html>
