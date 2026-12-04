@@ -136,9 +136,14 @@ export function ManagementPanel() {
           <h1>Painel <em>de pedidos.</em></h1>
           <p>Uma visão centralizada dos pedidos e do atendimento. Todos os canais externos são simulados.</p>
         </div>
-        <button className="refresh-button" disabled={loading || busy} onClick={() => void refresh()} type="button">
-          <RefreshCw size={15} /> Atualizar
-        </button>
+        <div className="management-heading-actions">
+          <a className="refresh-button" href="/painel-operacoes.html" rel="noreferrer" target="_blank">
+            Painel visual
+          </a>
+          <button className="refresh-button" disabled={loading || busy} onClick={() => void refresh()} type="button">
+            <RefreshCw size={15} /> Atualizar
+          </button>
+        </div>
       </div>
 
       <div className="demo-toolbar">

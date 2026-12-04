@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>Operações | Comida Caseira das Tias</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #242a26; background: #f6f7f8;
+      --muted: #78817b; --line: #e6e9e6; --green: #357651;
+      --red: #d83a46; --amber: #e8b83f; --blue: #477d9a;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; }
+    button, select, input { font: inherit; }
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid #78ad8b; outline-offset: 2px;
+    }
+    button { cursor: pointer; color: inherit; }
+    .layout { min-height: 100vh; }
+    aside {
+      position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; width: 215px;
+      flex-direction: column; border-right: 1px solid var(--line); background: white;
+    }
+    .brand {
+      display: flex; min-height: 82px; align-items: center; gap: 10px; padding: 12px 16px;
+      border-bottom: 1px solid var(--line); color: inherit; text-decoration: none;
+    }
+    .brand img { width: 48px; height: 48px; border: 1px solid #e8e1d5; border-radius: 50%; object-fit: cover; }
+    .brand strong { font-family: Georgia, serif; font-size: 14px; line-height: 1.15; }
+    .brand small { display: block; margin-top: 4px; color: var(--muted); font: 9px system-ui; letter-spacing: .08em; text-transform: uppercase; }
+    .nav-title { margin: 22px 17px 9px; color: #9aa19c; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    nav { display: grid; gap: 4px; padding: 0 9px; }
+    nav button { min-height: 41px; padding: 0 11px; border: 0; border-radius: 7px; background: transparent; text-align: left; font-size: 11px; font-weight: 600; }
+    nav button:hover { background: #f5f7f5; }
+    nav button.active { background: #edf5ef; color: var(--green); }
+    nav button span { display: inline-block; width: 25px; font-size: 15px; }
+    .note { margin: auto 11px 14px; padding: 12px; border-radius: 8px; background: #fbefec; color: #714c40; font-size: 10px; line-height: 1.55; }
+    .note strong { display: block; margin-bottom: 4px; }
+    .side-footer { padding: 12px 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+    main { min-height: 100vh; margin-left: 215px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 1; display: flex; height: 66px; align-items: center;
+      justify-content: space-between; padding: 0 25px; border-bottom: 1px solid var(--line);
+      background: #ffffffed; backdrop-filter: blur(10px);
+    }
+    .store { display: flex; align-items: center; gap: 10px; }
+    .pot { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 9px; background: #edf4ec; font-size: 20px; }
+    .store strong { display: block; font-size: 12px; }
+    .store small { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--green); font-size: 9px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #40a870; }
+    .top-actions, .heading-actions { display: flex; align-items: center; gap: 8px; }
+    .button, .select, .search {
+      min-height: 36px; border: 1px solid var(--line); border-radius: 7px; background: #fff;
+    }
+    .button { padding: 0 11px; font-size: 10px; font-weight: 650; }
+    .button:hover { border-color: #b7c9bd; background: #fbfdfb; }
+    .primary { border-color: var(--green); background: var(--green); color: white; }
+    .primary:hover { background: #285f42; }
+    .select { padding: 0 25px 0 9px; font-size: 10px; }
+    .content { max-width: 1700px; margin: auto; padding: 27px 25px 40px; }
+    .heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .eyebrow { margin: 0 0 7px; color: var(--green); font-size: 9px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.04em; }
+    .heading p:last-child { margin: 6px 0 0; color: var(--muted); font-size: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat {
+      display: flex; min-height: 76px; align-items: center; gap: 12px; padding: 12px;
+      border: 1px solid #eff0ef; border-radius: 9px; background: #fff;
+      box-shadow: 0 2px 8px #20252209; text-align: left;
+    }
+    .stat:hover { border-color: #c8d7cb; }
+    .stat-icon { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 9px; background: #fff0f1; font-size: 18px; }
+    .stat:nth-child(2) .stat-icon { background: #fff6df; }
+    .stat:nth-child(3) .stat-icon { background: #eaf3f8; }
+    .stat:nth-child(4) .stat-icon { background: #e8f5ed; color: var(--green); }
+    .stat span:nth-child(2) { display: grid; gap: 3px; color: #69716d; font-size: 10px; }
+    .stat strong { color: #222; font-size: 21px; }
+    .stat em { margin-left: auto; color: #969d99; font-size: 18px; font-style: normal; }
+    .board-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 0 9px; }
+    .board-tools strong { font-size: 11px; }
+    .search { width: min(250px, 48vw); min-height: 33px; padding: 0 10px; font-size: 10px; }
+    .board { display: grid; grid-template-columns: repeat(5, minmax(185px, 1fr)); gap: 9px; align-items: start; overflow-x: auto; padding: 1px 1px 12px; }
+    .column { min-height: 300px; overflow: hidden; border: 1px solid #e6e9e7; border-radius: 9px; background: #f1f3f3; }
+    .column-head { display: flex; min-height: 44px; align-items: center; justify-content: space-between; padding: 0 10px; border-bottom: 1px solid var(--line); background: #fafbfb; }
+    .column-head strong { display: flex; align-items: center; gap: 7px; font-size: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+    [data-stage="preparing"] .dot { background: var(--amber); }
+    [data-stage="ready"] .dot { background: #52a578; }
+    [data-stage="delivery"] .dot { background: var(--blue); }
+    [data-stage="done"] .dot { background: #38a66a; }
+    .count { display: grid; min-width: 20px; height: 20px; place-items: center; border-radius: 50%; background: #e8ebea; font-size: 9px; font-weight: 700; }
+    .cards { display: grid; gap: 7px; padding: 7px; }
+    .order { overflow: hidden; border: 1px solid #e5e8e6; border-radius: 8px; background: white; }
+    .order[data-stage="ready"], .order[data-stage="delivery"] { border-left: 3px solid #4bab78; }
+    .order-head { display: flex; justify-content: space-between; gap: 7px; padding: 9px 9px 6px; }
+    .order-head strong { font-size: 10px; }
+    .order-head time { color: var(--muted); font-size: 8px; }
+    .order-body { padding: 0 9px 9px; }
+    .customer { margin: 2px 0 5px; font-size: 10px; font-weight: 700; }
+    .detail { margin: 4px 0; color: #69716d; font-size: 8px; line-height: 1.45; }
+    .source { display: inline-block; margin: 2px 0 5px; padding: 4px 5px; border-radius: 4px; background: #edf2f8; color: #4b6685; font-size: 8px; font-weight: 700; }
+    .source.ifood { background: #fff0e8; color: #9c4a24; }
+    .source.instagram { background: #f7eaf1; color: #8e456c; }
+    .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; padding-top: 7px; border-top: 1px solid #eff0ef; }
+    .total { font-size: 9px; font-weight: 750; }
+    .details { border: 0; background: transparent; color: var(--muted); font-size: 8px; }
+    .advance { width: 100%; min-height: 30px; margin-top: 7px; border: 0; border-radius: 5px; background: var(--red); color: white; font-size: 8px; font-weight: 750; }
+    [data-stage="preparing"] .advance { background: var(--amber); color: #34280d; }
+    [data-stage="ready"] .advance { background: #e5f6ec; color: #26734a; }
+    [data-stage="delivery"] .advance { background: #edf2f7; color: #3e5a72; }
+    [data-stage="done"] .order-body { display: none; }
+    .empty { padding: 17px 8px; color: #929995; text-align: center; font-size: 9px; }
+    .disclaimer { margin: 12px 0 0; color: #858d88; font-size: 9px; line-height: 1.5; }
+    .toast { position: fixed; right: 16px; bottom: 16px; z-index: 5; max-width: 350px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 8px 26px #15251a22; font-size: 10px; opacity: 0; pointer-events: none; transform: translateY(6px); transition: .18s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .backdrop { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; padding: 15px; background: #17201bb5; }
+    .modal { width: min(410px, 100%); padding: 19px; border-radius: 11px; background: white; }
+    .modal-head { display: flex; justify-content: space-between; gap: 8px; }
+    .modal h2 { margin: 0; font-size: 16px; }
+    .close { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #f1f3f1; font-size: 16px; }
+    .modal p { color: #69716d; font-size: 10px; line-height: 1.5; }
+    .modal-items { display: grid; gap: 7px; margin: 12px 0; padding: 12px 0; border-block: 1px solid var(--line); font-size: 10px; }
+    .modal-total { display: flex; justify-content: space-between; font-size: 11px; font-weight: 750; }
+    [hidden] { display: none !important; }
+    @media (max-width: 1020px) {
+      aside { width: 180px; } main { margin-left: 180px; }
+      .content { padding-inline: 16px; } .topbar { padding-inline: 16px; }
+      .board { grid-template-columns: repeat(5, minmax(175px, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      aside { position: sticky; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { min-height: 58px; padding: 6px 12px; } .brand img { width: 40px; height: 40px; }
+      .nav-title, .note, .side-footer { display: none; }
+      nav { display: flex; overflow-x: auto; gap: 3px; padding: 4px 7px 7px; }
+      nav button { min-width: max-content; min-height: 33px; padding-inline: 9px; font-size: 9px; }
+      main { margin-left: 0; } .topbar { position: static; height: 53px; padding-inline: 12px; }
+      .pot { width: 31px; height: 31px; } .store strong { font-size: 10px; }
+      .store small { font-size: 8px; } .content { padding: 19px 12px 32px; }
+      .heading { align-items: flex-start; flex-direction: column; }
+      .heading-actions { width: 100%; flex-wrap: wrap; }
+      .heading-actions .primary { margin-left: auto; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .stat { min-height: 63px; gap: 8px; padding: 8px; }
+      .stat-icon { width: 31px; height: 31px; font-size: 15px; }
+      .stat strong { font-size: 18px; } .stat span:nth-child(2) { font-size: 9px; }
+      .board-tools { align-items: flex-start; flex-direction: column; }
+      .search { width: 100%; }
+      .board { grid-template-columns: repeat(5, minmax(235px, 82vw)); margin-right: -12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside aria-label="Navegação do painel">
+      <a class="brand" href="/" aria-label="Voltar ao cardápio">
+        <img src="/logo-comida-caseira.jpg" alt="">
+        <span><strong>Comida Caseira<br>das Tias</strong><small>Painel demonstrativo</small></span>
+      </a>
+      <p class="nav-title">Menu principal</p>
+      <nav>
+        <button type="button" data-nav="Início"><span>⌂</span>Início</button>
+        <button type="button" class="active" aria-current="page"><span>▦</span>Operações <b id="new-count">0</b></button>
+        <button type="button" data-nav="Cardápio"><span>▤</span>Cardápio</button>
+        <button type="button" data-nav="Desempenho"><span>↗</span>Desempenho</button>
+        <button type="button" data-nav="Financeiro"><span>＄</span>Financeiro</button>
+        <button type="button" data-nav="Avaliações"><span>☆</span>Avaliações</button>
+        <button type="button" data-nav="Ajuda"><span>?</span>Ajuda</button>
+      </nav>
+      <div class="note"><strong>Uma cozinha cheia de carinho</strong>Esta prévia é interativa. Pedidos e alterações são fictícios.</div>
+      <div class="side-footer">Comida Caseira das Tias · 2026</div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="store"><span class="pot" aria-hidden="true">🍲</span><span><strong>Comida Caseira das Tias</strong><small><i class="live-dot"></i> Aberto · demonstração</small></span></div>
+        <div class="top-actions">
+          <button type="button" class="button" id="refresh" aria-label="Atualizar pedidos">⟳ <span class="hide-mobile">Atualizar</span></button>
+          <button type="button" class="button" id="notifications" aria-label="Notificações">♧</button>
+        </div>
+      </header>
+      <div class="content">
+        <section class="heading">
+          <div><p class="eyebrow">Visão da operação · protótipo interativo</p><h1>Pedidos de hoje</h1><p>Acompanhe os pedidos fictícios da cozinha até a conclusão.</p></div>
+          <div class="heading-actions">
+            <select class="select" id="period" aria-label="Filtrar período"><option value="30">Últimos 30 min</option><option value="today">Hoje</option></select>
+            <button type="button" class="button primary" id="add-order">＋ Simular pedido</button>
+          </div>
+        </section>
+        <section class="stats" aria-label="Resumo de pedidos">
+          <button class="stat" type="button" data-jump="new"><span class="stat-icon">🛍️</span><span>A aceitar<strong id="metric-new">0</strong></span><em>›</em></button>
+          <button class="stat" type="button" data-jump="preparing"><span class="stat-icon">👩‍🍳</span><span>Em preparo<strong id="metric-preparing">0</strong></span><em>›</em></button>
+          <button class="stat" type="button" data-jump="delivery"><span class="stat-icon">🛵</span><span>Em rota<strong id="metric-delivery">0</strong></span><em>›</em></button>
+          <button class="stat" type="button" data-jump="done"><span class="stat-icon">✓</span><span>Finalizados<strong id="metric-done">0</strong></span><em>›</em></button>
+        </section>
+        <div class="board-tools"><strong>Fluxo de pedidos</strong><input class="search" id="search" type="search" placeholder="Buscar número ou cliente..." aria-label="Buscar pedidos"><span id="updated">Dados fictícios · sessão local</span></div>
+        <section class="board" id="board" aria-label="Quadro de pedidos">
+          <section class="column" data-stage="new" id="col-new"><header class="column-head"><strong><i class="dot"></i>A aceitar</strong><span class="count">0</span></header><div class="cards"></div></section>
+          <section class="column" data-stage="preparing" id="col-preparing"><header class="column-head"><strong><i class="dot"></i>Em preparo</strong><span class="count">0</span></header><div class="cards"></div></section>
+          <section class="column" data-stage="ready" id="col-ready"><header class="column-head"><strong><i class="dot"></i>Pronto</strong><span class="count">0</span></header><div class="cards"></div></section>
+          <section class="column" data-stage="delivery" id="col-delivery"><header class="column-head"><strong><i class="dot"></i>Em rota</strong><span class="count">0</span></header><div class="cards"></div></section>
+          <section class="column" data-stage="done" id="col-done"><header class="column-head"><strong><i class="dot"></i>Finalizados</strong><span class="count">0</span></header><div class="cards"></div></section>
+        </section>
+        <p class="disclaimer">Demonstração de portfólio: clientes, endereços, pedidos, horários e valores são fictícios. As ações alteram somente este painel no navegador; não há envio à cozinha, WhatsApp, iFood ou Instagram.</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="backdrop" id="backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button class="close" id="close" type="button" aria-label="Fechar">×</button></div><div id="modal-body"></div></section></div>
+  <script>
+    (() => {
+      "use strict";
+      const orders = [
+        { n: 3256, stage: "new", name: "Cliente A.", place: "Endereço fictício · entrega", source: "web", way: "delivery", items: ["1× Frango à milanesa com fritas"], total: 22, ago: 4 },
+        { n: 3255, stage: "new", name: "Cliente B.", place: "Retirada no balcão", source: "ifood", way: "pickup", items: ["1× Carré a cavalo com purê"], total: 22, ago: 7 },
+        { n: 3254, stage: "preparing", name: "Cliente C.", place: "Endereço fictício · entrega", source: "instagram", way: "delivery", items: ["1× Fígado com purê", "1× Suco natural"], total: 28, ago: 10 },
+        { n: 3253, stage: "preparing", name: "Cliente D.", place: "Endereço fictício · entrega", source: "web", way: "delivery", items: ["2× Frango à milanesa com fritas"], total: 49, ago: 14 },
+        { n: 3252, stage: "preparing", name: "Cliente E.", place: "Retirada no balcão", source: "ifood", way: "pickup", items: ["1× Bife acebolado com arroz"], total: 25, ago: 22 },
+        { n: 3251, stage: "ready", name: "Cliente F.", place: "Retirada no balcão", source: "web", way: "pickup", items: ["1× Frango grelhado"], total: 24, ago: 8 },
+        { n: 3250, stage: "delivery", name: "Cliente G.", place: "Endereço fictício · entrega", source: "ifood", way: "delivery", items: ["1× Parmegiana de frango"], total: 34, ago: 12 },
+        { n: 3249, stage: "delivery", name: "Cliente H.", place: "Endereço fictício · entrega", source: "instagram", way: "delivery", items: ["1× Escondidinho de carne"], total: 31, ago: 19 },
+        { n: 3248, stage: "done", name: "Cliente I.", place: "Pedido concluído", source: "web", way: "pickup", items: ["1× Panqueca de carne"], total: 27, ago: 36 },
+        { n: 3247, stage: "done", name: "Cliente J.", place: "Pedido concluído", source: "ifood", way: "delivery", items: ["1× Lasanha à bolonhesa"], total: 32, ago: 58 },
+        { n: 3246, stage: "done", name: "Cliente K.", place: "Pedido concluído", source: "web", way: "delivery", items: ["1× Bife acebolado com arroz"], total: 25, ago: 91 },
+        { n: 3245, stage: "done", name: "Cliente L.", place: "Pedido concluído", source: "instagram", way: "pickup", items: ["1× Frango grelhado"], total: 24, ago: 133 }
+      ];
+      const stages = ["new", "preparing", "ready", "delivery", "done"];
+      const stageName = { new: "A aceitar", preparing: "Em preparo", ready: "Pronto", delivery: "Em rota", done: "Finalizado" };
+      const sourceName = { web: "Cardápio Web · demo", ifood: "iFood · simulado", instagram: "Instagram · simulado" };
+      let nextId = 3257, toastTimer;
+      const $ = (s) => document.querySelector(s);
+      const money = (n) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(n);
+      const safe = (tag, cls, value) => { const el = document.createElement(tag); if (cls) el.className = cls; el.textContent = value; return el; };
+      const time = (ago) => new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" }).format(Date.now() - ago * 60000);
+      function toast(message) {
+        const el = $("#toast"); el.textContent = message; el.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+      function filtered() {
+        const q = $("#search").value.trim().toLocaleLowerCase("pt-BR");
+        const period = $("#period").value;
+        return orders.filter((o) => (period === "today" || o.ago <= 30) &&
+          (!q || String(o.n).includes(q) || o.name.toLocaleLowerCase("pt-BR").includes(q)));
+      }
+      function makeCard(o) {
+        const card = document.createElement("article"); card.className = "order"; card.dataset.stage = o.stage;
+        const head = document.createElement("div"); head.className = "order-head";
+        head.append(safe("strong", "", `Pedido #${o.n}`), safe("time", "", time(o.ago)));
+        const body = document.createElement("div"); body.className = "order-body";
+        body.append(safe("p", "detail", "Cliente"), safe("p", "customer", o.name), safe("p", "detail", `⌖ ${o.place}`));
+        body.append(safe("span", `source ${o.source}`, sourceName[o.source]));
+        body.append(safe("p", "detail", o.items.length > 1 ? `${o.items.length} itens no pedido` : o.items[0]));
+        const foot = document.createElement("div"); foot.className = "foot";
+        foot.append(safe("strong", "total", money(o.total)));
+        const details = safe("button", "details", "Ver detalhes"); details.type = "button"; details.dataset.details = o.n; foot.append(details);
+        body.append(foot); card.append(head, body);
+        if (o.stage !== "done") {
+          const button = safe("button", "advance", ({ new: "Aceitar pedido", preparing: o.way === "pickup" ? "Pronto para retirada" : "Marcar como pronto", ready: o.way === "pickup" ? "Concluir retirada" : "Saiu para entrega", delivery: "Concluir pedido" })[o.stage]);
+          button.type = "button"; button.dataset.advance = o.n; card.append(button);
+        }
+        return card;
+      }
+      function render() {
+        const list = filtered();
+        for (const stage of stages) {
+          const col = $(`#col-${stage}`), cards = col.querySelector(".cards");
+          const group = list.filter((o) => o.stage === stage);
+          col.querySelector(".count").textContent = group.length; cards.replaceChildren();
+          if (!group.length) cards.append(safe("p", "empty", $("#search").value ? "Nenhum pedido encontrado." : "Nenhum pedido nesta etapa."));
+          else group.forEach((o) => cards.append(makeCard(o)));
+        }
+        const count = (stage) => list.filter((o) => o.stage === stage).length;
+        $("#metric-new").textContent = count("new"); $("#metric-preparing").textContent = count("preparing");
+        $("#metric-delivery").textContent = count("delivery"); $("#metric-done").textContent = count("done");
+        $("#new-count").textContent = count("new");
+      }
+      function advance(id) {
+        const o = orders.find((x) => x.n === Number(id)); if (!o) return;
+        if (o.stage === "new") o.stage = "preparing";
+        else if (o.stage === "preparing") o.stage = "ready";
+        else if (o.stage === "ready") o.stage = o.way === "pickup" ? "done" : "delivery";
+        else if (o.stage === "delivery") o.stage = "done";
+        render(); toast(`Pedido #${o.n}: ${stageName[o.stage]}. Atualização apenas demonstrativa.`);
+      }
+      function details(id) {
+        const o = orders.find((x) => x.n === Number(id)); if (!o) return;
+        $("#modal-title").textContent = `Pedido #${o.n} · ${stageName[o.stage]}`;
+        const body = $("#modal-body"); body.replaceChildren();
+        body.append(safe("p", "", `${o.name} · ${o.way === "delivery" ? "Entrega demonstrativa" : "Retirada"}`));
+        body.append(safe("p", "", `${sourceName[o.source]} · ${time(o.ago)}`));
+        const items = document.createElement("div"); items.className = "modal-items";
+        o.items.forEach((item) => items.append(safe("span", "", item))); body.append(items);
+        body.append(safe("p", "", `Local: ${o.place}`));
+        const total = document.createElement("div"); total.className = "modal-total";
+        total.append(safe("span", "", "Total demonstrativo"), safe("strong", "", money(o.total))); body.append(total);
+        $("#backdrop").hidden = false; $("#close").focus();
+      }
+      $("#board").addEventListener("click", (e) => {
+        const button = e.target.closest("button"); if (!button) return;
+        if (button.dataset.advance) advance(button.dataset.advance);
+        if (button.dataset.details) details(button.dataset.details);
+      });
+      $("#search").addEventListener("input", render); $("#period").addEventListener("change", render);
+      $("#refresh").addEventListener("click", () => { render(); $("#updated").textContent = "Atualizado agora · dados fictícios"; toast("Quadro atualizado."); });
+      $("#add-order").addEventListener("click", () => {
+        const source = ["web", "ifood", "instagram"][(nextId - 3257) % 3];
+        const order = { n: nextId++, stage: "new", name: "Cliente demonstração", place: "Retirada no balcão", source, way: "pickup", items: ["1× Prato do dia · demonstração"], total: 25, ago: 0 };
+        orders.unshift(order); $("#period").value = "30"; $("#search").value = ""; render();
+        toast(`Pedido fictício #${order.n} adicionado · ${sourceName[source]}.`);
+      });
+      document.querySelectorAll("[data-jump]").forEach((el) => el.addEventListener("click", () => {
+        $(`#col-${el.dataset.jump}`).scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }));
+      document.querySelectorAll("[data-nav]").forEach((el) => el.addEventListener("click", () => {
+        if (el.dataset.nav === "Cardápio") location.href = "/";
+        else toast(`${el.dataset.nav}: seção ilustrativa desta demonstração.`);
+      }));
+      $("#notifications").addEventListener("click", () => toast("Pedidos fictícios da demonstração."));
+      $("#close").addEventListener("click", () => { $("#backdrop").hidden = true; });
+      $("#backdrop").addEventListener("click", (e) => { if (e.target === $("#backdrop")) $("#backdrop").hidden = true; });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#backdrop").hidden = true; });
+      render();
+    })();
+  </script>
+</body>
+</html>

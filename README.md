@@ -50,6 +50,15 @@ antes de iniciar a próxima. Esta versão combina o cardápio do HTML de
 referência com as telas React/FastAPI; ainda depende de revisão visual
 interativa.
 
+### Painel visual de operações
+
+Uma prévia interativa do quadro operacional está disponível em
+`frontend/public/painel-operacoes.html` e pode ser aberta em
+`/painel-operacoes.html` ou pelo botão **Painel visual** na tela de Gestão.
+Ela demonstra filtros, resumo por etapa, detalhes e avanço de pedidos fictícios
+no próprio navegador. Não consulta nem altera os pedidos da API e não envia
+mensagens ou pedidos a canais externos.
+
 ## Publicação no Vercel
 
 O projeto está preparado para ser publicado como **dois projetos Vercel**
