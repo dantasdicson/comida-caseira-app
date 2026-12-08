@@ -32,7 +32,7 @@ a { color: inherit; text-decoration: none; }
 .brand-logo { display: block; width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: center; }
 .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: #f8f6e9; font-family: var(--serif); font-size: 13px; letter-spacing: -.08em; }
 .brand-mark span { color: #efab71; }
-.brand-name { font-family: "Lora", Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -.035em; }
+.brand-name { font-family: "Lora", Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: -.035em; }
 .footer-brand { font-family: var(--serif); font-size: 22px; letter-spacing: -.04em; }
 .brand-name i, .footer-brand i { color: var(--orange); font-style: normal; }
 .brand-name i { font-weight: 500; font-style: italic; }
@@ -42,9 +42,9 @@ a { color: inherit; text-decoration: none; }
 .desktop-nav .nav-active { font-weight: 700; }
 .delivery-status { display: flex; gap: 7px; align-items: center; padding-left: 24px; border-left: 1px solid var(--line); font-size: 11px; }
 .delivery-status > span, .order-ready > span { width: 6px; height: 6px; border-radius: 50%; background: #56a76c; box-shadow: 0 0 0 3px #56a76c22; }
-.header-cart { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); background: transparent; padding: 10px 12px; border-radius: 4px; cursor: pointer; font-size: 11px; transition: background .2s; }
+.header-cart { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: transparent; padding: 8px 10px; border-radius: 4px; cursor: pointer; font-size: 10px; transition: background .2s; }
 .header-cart:hover { background: white; }
-.cart-count { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--green); font-size: 10px; }
+.cart-count { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--green); font-size: 9px; }
 
 .hero { position: relative; min-height: 490px; height: min(57vw, 590px); overflow: hidden; background: #362d24; color: white; }
 .hero-image { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(20, 25, 19, .78) 0%, rgba(24, 27, 21, .53) 43%, rgba(25, 25, 21, .05) 100%), url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=85"); background-size: cover; background-position: center 54%; transform: scale(1.015); }
@@ -284,10 +284,10 @@ a { color: inherit; text-decoration: none; }
   .site-header { height: 64px; padding: 0 19px; }
   .brand { gap: 7px; }
   .brand-logo { width: 43px; height: 43px; }
-  .brand-name { font-size: 13px; }
+  .brand-name { font-size: 14px; }
   .desktop-nav { display: flex; gap: 11px; margin-left: auto; margin-right: 10px; font-size: 9px; }
   .desktop-nav .delivery-status { display: none; }
-  .header-cart { padding: 8px; gap: 6px; }
+  .header-cart { padding: 7px; gap: 5px; }
   .header-cart-label { display: none; }
   .hero { min-height: 540px; height: min(145vw, 670px); max-height: 680px; }
   .hero-image { background-image: linear-gradient(0deg, rgba(20, 25, 19, .77) 0%, rgba(24, 27, 21, .42) 57%, rgba(25, 25, 21, .08) 100%), url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=82"); background-position: 58% center; }
