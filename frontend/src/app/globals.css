@@ -40,7 +40,7 @@ a { color: inherit; text-decoration: none; }
 .desktop-nav a { transition: color .2s ease; }
 .desktop-nav a:hover, .desktop-nav .nav-active { color: var(--ink); }
 .desktop-nav .nav-active { font-weight: 700; }
-.delivery-status { display: flex; gap: 7px; align-items: center; padding-left: 24px; border-left: 1px solid var(--line); font-size: 11px; }
+.delivery-status { display: flex; gap: 7px; align-items: center; padding-left: 24px; border-left: 1px solid var(--line); font-size: 9px; }
 .delivery-status > span, .order-ready > span { width: 6px; height: 6px; border-radius: 50%; background: #56a76c; box-shadow: 0 0 0 3px #56a76c22; }
 .header-cart { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: transparent; padding: 8px 10px; border-radius: 4px; cursor: pointer; font-size: 10px; transition: background .2s; }
 .header-cart:hover { background: white; }
