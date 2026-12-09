@@ -36,10 +36,10 @@ export function CartPanel({
   busy,
   error,
 }: CartPanelProps) {
-  const [customerName, setCustomerName] = useState("Cliente Demonstração");
+  const [customerName, setCustomerName] = useState("Cliente Exemplo");
   const [customerPhone, setCustomerPhone] = useState("84999990000");
   const [fulfillment, setFulfillment] = useState<Fulfillment>("delivery");
-  const [address, setAddress] = useState("Rua Fictícia, 100");
+  const [address, setAddress] = useState("Rua Exemplo, 100");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("pix");
   const [cashChangeFor, setCashChangeFor] = useState("");
   useEffect(() => {
@@ -185,11 +185,11 @@ export function CartPanel({
           >
             {error && <div aria-live="polite" className="cart-error" role="alert">{error}</div>}
             <p className="demo-data-notice">
-              Demonstração: os campos vêm preenchidos com dados fictícios. Não
-              informe dados reais; nada será enviado a um restaurante ou canal.
+              Use dados de exemplo: pedidos não são encaminhados à cozinha e
+              pagamentos ou mensagens não são processados.
             </p>
             <label className="checkout-name">
-              <span>Nome fictício</span>
+              <span>Nome para o pedido</span>
               <input
                 autoComplete="given-name"
                 maxLength={80}
@@ -200,7 +200,7 @@ export function CartPanel({
               />
             </label>
             <label className="checkout-name">
-              <span>Telefone fictício</span>
+              <span>Telefone para contato</span>
               <input
                 autoComplete="off"
                 inputMode="tel"
@@ -234,7 +234,7 @@ export function CartPanel({
             </fieldset>
             {fulfillment === "delivery" && (
               <label className="checkout-name">
-                <span>Endereço fictício para demonstração</span>
+                <span>Endereço para entrega</span>
                 <input
                   autoComplete="off"
                   maxLength={200}
@@ -245,7 +245,7 @@ export function CartPanel({
               </label>
             )}
             <label className="checkout-name">
-              <span>Pagamento demonstrativo</span>
+              <span>Forma de pagamento</span>
               <select
                 onChange={(event) =>
                   setPaymentMethod(event.target.value as PaymentMethod)
@@ -276,7 +276,7 @@ export function CartPanel({
                 <strong>{formatCurrency(subtotal)}</strong>
               </div>
               <div className="subtotal-row">
-                <span>Taxa demonstrativa de entrega</span>
+                <span>Taxa de entrega</span>
                 <strong>{formatCurrency(deliveryFee)}</strong>
               </div>
               <div className="subtotal-row total-row">
@@ -286,10 +286,10 @@ export function CartPanel({
             </div>
             <p className="checkout-hint">O total é recalculado e validado pela API.</p>
             <button className="button button-dark checkout-button" disabled={!lines.length || busy} type="submit">
-              {busy ? "Registrando demonstração..." : "Confirmar pedido fictício"}
+              {busy ? "Registrando pedido..." : "Confirmar pedido"}
               <span aria-hidden="true">→</span>
             </button>
-            <p className="demo-caption">Nenhum pagamento ou mensagem é enviado.</p>
+            <p className="demo-caption">Pedido registrado somente neste site. Nenhuma cobrança ou mensagem será enviada.</p>
           </form>
         </motion.aside>
       </motion.div>

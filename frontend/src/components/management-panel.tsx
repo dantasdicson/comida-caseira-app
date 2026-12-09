@@ -21,8 +21,8 @@ const columns: OrderStatus[] = [
 
 const sourceNames: Record<OrderSource, string> = {
   web: "Cardápio Web",
-  ifood: "iFood · simulado",
-  instagram: "Instagram · simulado",
+  ifood: "iFood",
+  instagram: "Instagram",
 };
 
 function nextStatus(order: Order): OrderStatus | null {
@@ -76,7 +76,7 @@ export function ManagementPanel() {
       setError(
         requestError instanceof Error
           ? requestError.message
-          : "Não foi possível criar o pedido demonstrativo.",
+          : "Não foi possível criar o pedido de exemplo.",
       );
       await refresh();
       setBusy(false);
@@ -134,7 +134,7 @@ export function ManagementPanel() {
         <div>
           <p className="eyebrow"><span className="eyebrow-line" /> VISÃO DA OPERAÇÃO</p>
           <h1>Painel <em>de pedidos.</em></h1>
-          <p>Uma visão centralizada dos pedidos e do atendimento. Todos os canais externos são simulados.</p>
+          <p>Pedidos e atendimento organizados em um só lugar. iFood e Instagram ainda não estão conectados.</p>
         </div>
         <div className="management-heading-actions">
           <a className="refresh-button" href="/painel-operacoes.html" rel="noreferrer" target="_blank">
@@ -148,15 +148,15 @@ export function ManagementPanel() {
 
       <div className="demo-toolbar">
         <div>
-          <span className="demo-pill">MODO DEMONSTRAÇÃO</span>
-          <p>Gere pedidos fictícios para apresentar os canais integrados.</p>
+          <span className="demo-pill">CANAIS DE PEDIDO</span>
+          <p>Adicione pedidos de exemplo para visualizar cada etapa do atendimento.</p>
         </div>
         <div className="demo-actions">
           <button disabled={busy} onClick={() => void addDemoOrder("ifood")} type="button">
-            <ShoppingBag size={15} /> Simular iFood
+            <ShoppingBag size={15} /> Exemplo iFood
           </button>
           <button disabled={busy} onClick={() => void addDemoOrder("instagram")} type="button">
-            <Instagram size={15} /> Simular Instagram
+            <Instagram size={15} /> Exemplo Instagram
           </button>
         </div>
       </div>
@@ -169,7 +169,7 @@ export function ManagementPanel() {
       )}
       {message && (
         <aside aria-live="polite" className="automation-card">
-          <span className="demo-pill">RESPOSTA AUTOMÁTICA · SIMULAÇÃO</span>
+          <span className="demo-pill">PRÉVIA DE RESPOSTA AUTOMÁTICA</span>
           <p>{message.message}</p>
           <small>Nenhuma mensagem foi enviada.</small>
         </aside>
@@ -209,7 +209,7 @@ export function ManagementPanel() {
                       <div className="order-card-details">
                         <span>
                           {order.fulfillment === "delivery" ? "Entrega" : "Retirada"} ·{" "}
-                          {order.payment_method === "pix" ? "Pix (simulado)" : order.payment_method === "card" ? "Cartão (simulado)" : "Dinheiro"}
+                          {order.payment_method === "pix" ? "Pix" : order.payment_method === "card" ? "Cartão" : "Dinheiro"}
                         </span>
                         {order.items.map((item, index) => (
                           <span key={`${order.id}-${index}`}>
@@ -226,7 +226,7 @@ export function ManagementPanel() {
                           Avançar para {nextStatus(order)} <ArrowRight size={14} />
                         </button>
                       ) : (
-                        <div className="completed-label"><Utensils size={13} /> Demonstração concluída</div>
+                        <div className="completed-label"><Utensils size={13} /> Pedido concluído</div>
                       )}
                     </article>
                   ))
@@ -236,7 +236,7 @@ export function ManagementPanel() {
           })}
         </div>
       )}
-      <p className="management-footnote">Pedidos e alterações ficam apenas em memória durante a execução da API. Dados desta tela são fictícios e não representam integração real com iFood ou Instagram.</p>
+      <p className="management-footnote">Pedidos ficam armazenados temporariamente. As ações desta página não enviam pedidos ou mensagens; iFood e Instagram ainda não estão conectados.</p>
     </section>
   );
 }

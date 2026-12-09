@@ -111,7 +111,7 @@ class OrderCreate(BaseModel):
     def validate_customer_phone(cls, value: str) -> str:
         digits = re.sub(r"\D", "", value)
         if not 10 <= len(digits) <= 13:
-            raise ValueError("Informe um telefone demonstrativo válido.")
+            raise ValueError("Informe um telefone válido.")
         return digits
 
     @field_validator("address")
@@ -124,7 +124,7 @@ class OrderCreate(BaseModel):
     @model_validator(mode="after")
     def validate_fulfillment_details(self) -> "OrderCreate":
         if self.fulfillment == Fulfillment.delivery and not self.address:
-            raise ValueError("Informe o endereço fictício para a entrega.")
+            raise ValueError("Informe o endereço para a entrega.")
         if self.fulfillment == Fulfillment.pickup and self.address:
             raise ValueError("Retirada não deve incluir endereço.")
         if self.payment_method != PaymentMethod.cash and self.cash_change_for:
@@ -184,6 +184,6 @@ class OrderStatusUpdate(BaseModel):
 
 class AutomationResponse(BaseModel):
     simulated: bool = True
-    channel: str = "WhatsApp (simulação)"
+    channel: str = "Prévia de WhatsApp"
     order_id: UUID
     message: str

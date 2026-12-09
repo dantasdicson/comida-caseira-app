@@ -33,8 +33,8 @@ FRONTEND_ORIGINS = [
 ]
 
 app = FastAPI(
-    title="Delivery Omnichannel Demo API",
-    description="API demonstrativa com cardápio e pedidos mantidos em memória.",
+    title="Comida Caseira das Tias API",
+    description="Cardápio digital e gestão de pedidos.",
     version="0.1.0",
 )
 app.add_middleware(
@@ -167,11 +167,11 @@ def create_demo_order(payload: DemoOrderCreate) -> dict:
         else "frango-parmegiana-fritas"
     )
     demo_order = OrderCreate(
-        customer_name="Pedido de demonstração",
+        customer_name="Pedido iFood" if payload.source == "ifood" else "Pedido Instagram",
         customer_phone="84999990000",
         source=payload.source,
         fulfillment=Fulfillment.delivery,
-        address="Endereço fictício para demonstração",
+        address="Rua Exemplo, 100",
         payment_method=PaymentMethod.pix,
         items=[{"product_id": product_id, "quantity": 1}],
     )

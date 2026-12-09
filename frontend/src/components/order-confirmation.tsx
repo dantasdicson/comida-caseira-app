@@ -42,7 +42,7 @@ export function OrderConfirmation({
             <div className="confirmation-check"><Check size={25} /></div>
             <p className="eyebrow">PEDIDO REGISTRADO</p>
             <h2 id="confirmation-title">Tudo certo, {order.customer_name}.</h2>
-            <p className="confirmation-intro">Seu pedido de demonstração já está na fila da cozinha.</p>
+            <p className="confirmation-intro">Seu pedido foi registrado. Confira os detalhes abaixo.</p>
             <div className="confirmation-meta">
               <span>Pedido <strong>#{order.id.slice(0, 6).toUpperCase()}</strong></span>
               <strong>{formatCurrency(Number(order.total))}</strong>
@@ -50,18 +50,18 @@ export function OrderConfirmation({
             <div className="message-preview">
               <div className="message-preview-heading">
                 <span><MessageCircle size={16} /> WhatsApp · mensagem automática</span>
-                <span className="demo-pill">SIMULAÇÃO</span>
+                <span className="demo-pill">PRÉVIA</span>
               </div>
               {preview ? (
                 <p>{preview.message}</p>
               ) : (
                 <p className="message-error">
                   Pedido registrado, mas não foi possível gerar a prévia automática:
-                  {" "}{automationError || "serviço de simulação indisponível."}
+                  {" "}{automationError || "serviço de mensagens indisponível."}
                 </p>
               )}
             </div>
-            <p className="confirmation-footnote">Esta é uma apresentação do fluxo. Nenhuma mensagem foi enviada e nenhum pagamento foi processado.</p>
+            <p className="confirmation-footnote">O pedido fica registrado somente neste site. Nenhuma mensagem foi enviada e nenhum pagamento foi processado.</p>
             <button className="button button-dark confirmation-button" onClick={onClose} type="button">Voltar ao cardápio</button>
           </motion.section>
         </motion.div>

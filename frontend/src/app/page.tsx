@@ -157,7 +157,7 @@ export default function MenuPage() {
     <main>
       <div className="announcement">
         <Sparkles aria-hidden="true" size={14} />
-        <span>Comida caseira, feita com carinho. Cardápio e pedidos em demonstração.</span>
+        <span>Comida caseira, feita com carinho. Escolha seu prato favorito.</span>
         <span className="announcement-dot" />
       </div>
       <header className="site-header">
@@ -184,7 +184,7 @@ export default function MenuPage() {
               setActiveView("management");
             }}
           >Gestão</a>
-          <span className="delivery-status"><span /> DEMONSTRAÇÃO</span>
+          <span className="delivery-status"><span /> FEITO COM CARINHO</span>
         </nav>
         {activeView === "menu" && (
           <button className="header-cart" onClick={() => setCartOpen(true)} type="button">
@@ -209,16 +209,16 @@ export default function MenuPage() {
           <a className="hero-cta" href="#cardapio">
             Explorar o cardápio <ArrowDown aria-hidden="true" size={15} />
           </a>
-          <p className="hero-rating">Uma experiência demonstrativa para conhecer o cardápio.</p>
+          <p className="hero-rating">Receitas feitas com afeto para deixar seu dia mais gostoso.</p>
         </div>
         <div className="hero-stamp"><span>DA COZINHA</span><strong>pra<br />você</strong><i>✳</i></div>
         <span className="hero-index">01 — 03</span>
       </section>
 
-      <section className="service-strip" aria-label="Informações demonstrativas">
-        <div><Clock3 size={17} /><span><strong>Entrega: R$ 5,00</strong><small>taxa demonstrativa</small></span></div>
+      <section className="service-strip" aria-label="Serviços da casa">
+        <div><Clock3 size={17} /><span><strong>Entrega: R$ 5,00</strong><small>taxa de entrega</small></span></div>
         <span className="service-separator" />
-        <div><MapPin size={17} /><span><strong>Retirada</strong><small>sem taxa demonstrativa</small></span></div>
+        <div><MapPin size={17} /><span><strong>Retirada</strong><small>sem taxa</small></span></div>
         <span className="service-separator" />
         <div><Sparkles size={17} /><span><strong>Acompanhamentos</strong><small>inclusos nos pratos</small></span></div>
         <a href="#cardapio">Escolher meu pedido <ArrowRight size={15} /></a>
@@ -230,7 +230,7 @@ export default function MenuPage() {
             <p className="eyebrow"><span className="eyebrow-line" /> COMIDA CASEIRA</p>
             <h2>Comida de casa<br /><em>para o seu dia.</em></h2>
           </div>
-          <p className="menu-intro-note">Escolha entre os pratos demonstrativos. Arroz, feijão, macarrão e farofa acompanham cada opção.</p>
+          <p className="menu-intro-note">Escolha entre nossos pratos feitos com carinho. Arroz, feijão, macarrão e farofa acompanham cada opção.</p>
         </div>
         <div className="menu-layout">
           <div className="menu-main">
@@ -292,7 +292,7 @@ export default function MenuPage() {
             <div className="desktop-order-empty">
               <span className="empty-bag"><ShoppingBag size={21} /></span>
               <h3>Vai de qual hoje?</h3>
-              <p>Monte uma sacola fictícia para conhecer o fluxo de pedidos.</p>
+              <p>Escolha seus pratos favoritos e acompanhe seu pedido por aqui.</p>
             </div>
             {cart.length > 0 && (
               <div className="desktop-order-summary">
@@ -313,7 +313,7 @@ export default function MenuPage() {
         <div className="closing-copy">
           <p className="eyebrow">DA COZINHA PARA A SUA MESA</p>
           <h2>Comida boa<br />junta <em>gente.</em></h2>
-          <p>Conheça o cardápio e experimente o fluxo demonstrativo de pedidos.</p>
+          <p>Escolha seu prato favorito e aproveite o sabor de casa.</p>
           <a className="closing-link" href="#cardapio">Ver o cardápio <ArrowRight size={16} /></a>
         </div>
         <div className="closing-art" aria-hidden="true"><div className="closing-ring">CASEIRA <span>✳</span> COM CARINHO</div><span className="closing-flower">✳</span><strong>feito<br />com amor</strong></div>
@@ -325,8 +325,8 @@ export default function MenuPage() {
           <span>Comida Caseira <i>das Tias</i></span>
         </a>
         <p>Comida caseira com carinho.</p>
-        <span className="footer-location"><MapPin size={13} /> Marca demonstrativa</span>
-        <small>© 2026 Comida Caseira das Tias · experiência demonstrativa</small>
+        <span className="footer-location"><MapPin size={13} /> Da nossa cozinha à sua mesa</span>
+        <small>© 2026 Comida Caseira das Tias · Feito com carinho</small>
       </footer>
         </>
       )}

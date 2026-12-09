@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Comida Caseira das Tias — comida de casa, feita com carinho",
-  description: "Conheça o cardápio demonstrativo da Comida Caseira das Tias.",
+  description: "Comida caseira feita com carinho. Escolha seu prato favorito.",
 };
 
 export default function RootLayout({

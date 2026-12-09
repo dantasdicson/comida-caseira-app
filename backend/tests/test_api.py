@@ -104,7 +104,7 @@ def test_automation_is_simulated_and_does_not_send_messages(client):
 
     assert response.status_code == 200
     assert response.json()["simulated"] is True
-    assert response.json()["channel"] == "WhatsApp (simulação)"
+    assert response.json()["channel"] == "Prévia de WhatsApp"
     assert "está sendo preparado" in response.json()["message"]
 
 
