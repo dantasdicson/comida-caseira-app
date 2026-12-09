@@ -184,7 +184,6 @@ export default function MenuPage() {
               setActiveView("management");
             }}
           >Gestão</a>
-          <span className="delivery-status"><span /> FEITO COM CARINHO</span>
         </nav>
         {activeView === "menu" && (
           <button className="header-cart" onClick={() => setCartOpen(true)} type="button">
@@ -326,7 +325,7 @@ export default function MenuPage() {
         </a>
         <p>Comida caseira com carinho.</p>
         <span className="footer-location"><MapPin size={13} /> Da nossa cozinha à sua mesa</span>
-        <small>© 2026 Comida Caseira das Tias · Feito com carinho</small>
+        <small>© 2026 Comida Caseira das Tias</small>
       </footer>
         </>
       )}
